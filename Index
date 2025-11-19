@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<title>Aide au Diagnostic Neuroradiologique – Dr Jupin-Delevaux</title>
+<style>
+:root {
+    --bg: #ffffff; --text: #1e293b; --card: #f8fafc;
+    --primary: #003b5c; --accent: #0369a1; --border: #cbd5e1;
+    --highlight: #f0f9ff; --danger: #be123c; --success: #15803d;
+    --warning-bg: #fffbeb; --warning-text: #92400e;
+    --sidebar-bg: #f1f5f9;
+    --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+}
+
+body.dark-mode {
+    --bg: #0f172a; --text: #e2e8f0; --card: #1e293b;
+    --primary: #38bdf8; --accent: #38bdf8; --border: #334155;
+    --highlight: #164e63; --danger: #f43f5e; --success: #4ade80;
+    --warning-bg: #451a03; --warning-text: #fbbf24;
+    --sidebar-bg: #111827;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+}
+
+body { margin:0; padding:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.4; font-size: 14px; transition: background 0.2s; }
+.container { max-width: 1800px; margin: 0 auto; display: grid; grid-template-columns: 400px 1fr; min-height: 100vh; }
+
+/* --- SIDEBAR --- */
+.sidebar { background: var(--sidebar-bg); border-right: 1px solid var(--border); padding: 20px; display: flex; flex-direction: column; height: 100vh; overflow-y: auto; position: sticky; top: 0; z-index: 10; }
+
+.header { margin-bottom: 15px; border-bottom: 2px solid var(--accent); padding-bottom: 15px; position: relative; }
+.header h1 { font-size: 1.2rem; margin: 0 0 5px 0; color: var(--primary); font-weight: 800; text-transform: uppercase; line-height: 1.2; }
+.dark-mode .header h1 { color: var(--text); }
+.header h2 { font-size: 0.9rem; font-weight: 600; margin: 0; color: var(--accent); }
+.header p { font-size: 0.75rem; margin: 2px 0 0; opacity: 0.7; }
+
+.theme-icon { position: absolute; top: 0; right: 0; cursor: pointer; font-size: 1.2rem; padding: 5px; border-radius: 50%; opacity: 0.7; transition: 0.2s; }
+.theme-icon:hover { opacity: 1; background: var(--border); }
+
+.section { margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 15px; }
+.section-title { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text); opacity: 0.8; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+.section-title::before { content:''; width:4px; height:4px; background:var(--accent); border-radius:50%; display:inline-block; }
+
+.field-grid { display: grid; gap: 10px; }
+.row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.field { display: flex; flex-direction: column; }
+label { font-size: 0.75rem; font-weight: 700; margin-bottom: 3px; color: var(--text); opacity: 0.9; }
+select, input[type="text"] { width: 100%; padding: 7px 8px; font-size: 0.85rem; border-radius: 4px; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
+select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px var(--highlight); }
+
+.checkbox-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; background: var(--bg); padding: 10px; border-radius: 6px; border: 1px solid var(--border); }
+.check-item { display: flex; align-items: center; font-size: 0.75rem; cursor: pointer; }
+.check-item input { margin-right: 8px; accent-color: var(--accent); }
+
+.actions-area { position: sticky; bottom: 0; background: var(--sidebar-bg); padding-top: 15px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
+.btn { width: 100%; padding: 12px; border-radius: 6px; cursor: pointer; font-weight: 700; font-size: 0.9rem; border: none; transition: 0.2s; }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { filter: brightness(1.1); }
+.btn-secondary { background: transparent; border: 1px solid var(--border); color: var(--text); font-size: 0.8rem; }
+.btn-secondary:hover { background: var(--border); }
+
+.footer-contact { margin-top: 15px; font-size: 0.75rem; text-align: center; border-top: 1px solid var(--border); padding-top: 10px; }
+.footer-contact a { color: var(--accent); font-weight: 700; text-decoration: none; }
+
+/* --- MAIN --- */
+.main { padding: 30px; overflow-y: auto; background: var(--bg); }
+.main-header { margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+.main-header h2 { margin: 0; font-size: 1.5rem; color: var(--primary); }
+.dark-mode .main-header h2 { color: var(--text); }
+
+.results-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 20px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; position: relative; transition: transform 0.2s; }
+.card:hover { transform: translateY(-2px); }
+.card.top-score { border-left: 5px solid var(--accent); background: var(--highlight); }
+
+.card-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px; }
+.card h3 { margin: 0; font-size: 1.2rem; color: var(--primary); font-weight: 700; }
+.dark-mode .card h3 { color: var(--accent); }
+.score-badge { font-size: 0.85rem; background: var(--bg); padding: 4px 10px; border-radius: 20px; border: 1px solid var(--border); font-weight: 700; color: var(--text); white-space: nowrap; }
+
+.card-type { font-size: 0.7rem; text-transform: uppercase; font-weight: 800; opacity: 0.5; letter-spacing: 0.05em; margin-bottom: 8px; }
+
+.rare-alert { background: var(--warning-bg); color: var(--warning-text); padding: 6px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; border: 1px solid rgba(0,0,0,0.05); }
+
+.reasons { font-size: 0.85rem; margin-bottom: 15px; flex-grow: 1; }
+.reasons ul { margin: 0; padding-left: 0; list-style: none; }
+.reasons li { padding: 3px 0; border-bottom: 1px dashed var(--border); display: flex; justify-content: space-between; }
+.reasons li:last-child { border-bottom: none; }
+.val-positive { color: var(--success); font-weight: 600; }
+.val-negative { color: var(--danger); font-weight: 600; }
+
+.link-btn { display: block; text-align: center; background: var(--bg); border: 1px solid var(--border); color: var(--accent); text-decoration: none; padding: 10px; border-radius: 6px; font-size: 0.85rem; font-weight: 700; transition: 0.2s; margin-top: auto; }
+.link-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+.empty-state { grid-column: 1/-1; text-align: center; padding: 80px 20px; opacity: 0.5; display: flex; flex-direction: column; align-items: center; gap: 15px; }
+
+@media (max-width: 1000px) { .container { grid-template-columns: 1fr; } .sidebar { height: auto; position: relative; border-right: none; } }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="sidebar">
+        <div class="header">
+            <h1>Aide au Diagnostic Neuroradiologique</h1>
+            <h2>Dr Emilien JUPIN-DELEVAUX</h2>
+            <p>Hôpital Neurologique Lyon</p>
+            <div class="theme-icon" onclick="document.body.classList.toggle('dark-mode')" title="Mode Sombre/Clair">☀ / ☾</div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">1. Terrain & Clinique</div>
+            <div class="field-grid">
+                <div class="row-2">
+                    <div class="field">
+                        <label>Âge</label>
+                        <select id="age">
+                            <option value="">--</option>
+                            <option value="child">Enfant (&lt;18)</option>
+                            <option value="young_adult">Adulte (18-40)</option>
+                            <option value="adult">Adulte (40-65)</option>
+                            <option value="elderly">Sénior (&gt;65)</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Installation</label>
+                        <select id="onset">
+                            <option value="">--</option>
+                            <option value="hyperacute">Hyperaigu (AVC)</option>
+                            <option value="acute">Aigu (Jours)</option>
+                            <option value="subacute">Subaigu</option>
+                            <option value="chronic">Chronique</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Contexte / ATCD</label>
+                    <select id="context">
+                        <option value="">Standard</option>
+                        <option value="hiv">Immunodépression / VIH</option>
+                        <option value="cancer">Néoplasie connue</option>
+                        <option value="autoimmune">Maladie Auto-immune</option>
+                        <option value="nf">Neurofibromatose</option>
+                    </select>
+                </div>
+                <div class="checkbox-container">
+                    <label class="check-item"><input type="checkbox" id="c_fever"> Fièvre / Sepsis</label>
+                    <label class="check-item"><input type="checkbox" id="c_radio"> ATCD Radiothérapie</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">2. Topographie & Morphologie</div>
+            <div class="field-grid">
+                <div class="field">
+                    <label>Localisation</label>
+                    <select id="location">
+                        <option value="">-- Sélectionner --</option>
+                        <option value="lobar">Hémisphérique / Lobaire</option>
+                        <option value="basal">Noyaux Gris Centraux</option>
+                        <option value="post_fossa">Fosse Postérieure (TC/Cervelet)</option>
+                        <option value="sella">Sellaire / Supra-sellaire</option>
+                        <option value="cpa">Angle Ponto-Cérébelleux</option>
+                        <option value="meningeal">Extra-axial / Méningé</option>
+                        <option value="spinal">Moelle Épinière</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Détail Topographique (SB/Cortex)</label>
+                    <select id="topo">
+                        <option value="">--</option>
+                        <option value="cortex">Corticale pure</option>
+                        <option value="juxta">Juxta-corticale (Fibres en U)</option>
+                        <option value="perivent">Périventriculaire</option>
+                        <option value="deep_wm">SB Profonde</option>
+                        <option value="callosal">Corps Calleux (Interface)</option>
+                        <option value="infratentorial">Sous-tentoriel</option>
+                        <option value="temporal">Temporal Interne / Hippocampe</option>
+                    </select>
+                </div>
+                <div class="row-2">
+                    <div class="field">
+                        <label>Signal T1</label>
+                        <select id="t1">
+                            <option value="">--</option>
+                            <option value="hypo">Hypo</option>
+                            <option value="iso">Iso</option>
+                            <option value="hyper">Hyper spontané</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Signal T2/FLAIR</label>
+                        <select id="t2">
+                            <option value="">--</option>
+                            <option value="hyper">Hyper (Std)</option>
+                            <option value="iso_hypo">Iso/Hypo (Cellulaire)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Morphologie</label>
+                    <select id="morpho">
+                        <option value="solid">Masse Solide</option>
+                        <option value="necrotic">Nécrotique / Kystique</option>
+                        <option value="cyst_nodule">Kyste + Nodule mural</option>
+                        <option value="infiltrating">Infiltrant / Mal limité</option>
+                        <option value="ovoid">Ovoïde / Perpendiculaire (SEP)</option>
+                        <option value="patchy">Plages confluentes</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">3. Séquences Avancées</div>
+            <div class="field-grid">
+                <div class="field">
+                    <label>Rehaussement (Gado)</label>
+                    <select id="gado">
+                        <option value="none">Absent</option>
+                        <option value="intense">Intense Homogène</option>
+                        <option value="hetero">Hétérogène</option>
+                        <option value="ring">Annulaire complet (Ring)</option>
+                        <option value="open_ring">Annulaire Ouvert (Fer à cheval)</option>
+                        <option value="pachy">Pachyméningé (Queue)</option>
+                        <option value="lepto">Leptoméningé</option>
+                        <option value="patchy_gado">Nodulaire / "Poivre et sel"</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Diffusion (DWI/ADC)</label>
+                    <select id="dwi">
+                        <option value="none">Non restreinte</option>
+                        <option value="solid">Restriction Solide (Cellulaire)</option>
+                        <option value="liquid">Restriction Liquide (Pus/Visqueux)</option>
+                        <option value="cortical">Restriction Corticale</option>
+                    </select>
+                </div>
+                <div class="row-2">
+                    <div class="field">
+                        <label>Perfusion (rCBV)</label>
+                        <select id="rcbv">
+                            <option value="">--</option>
+                            <option value="low">Hypo</option>
+                            <option value="high">Hyper</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>SWI / T2*</label>
+                        <select id="swi">
+                            <option value="">--</option>
+                            <option value="vein">Veine Centrale</option>
+                            <option value="blood">Sang / Hémosidérine</option>
+                            <option value="calc">Calcifications</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Spectroscopie</label>
+                    <select id="spectro">
+                        <option value="">-- Non faite / Non contributive --</option>
+                        <option value="tumor">Tumoral (Cho&uarr; NAA&darr;)</option>
+                        <option value="necrosis">Pic Lipides / Lactate</option>
+                        <option value="alanine">Pic Alanine</option>
+                        <option value="myo">Myo-Inositol &uarr;</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">4. Signes Spécifiques</div>
+            <div class="checkbox-container">
+                <label class="check-item"><input type="checkbox" id="m_multi"> Multiples</label>
+                <label class="check-item"><input type="checkbox" id="m_dis_time"> Dissémination temps</label>
+                <label class="check-item"><input type="checkbox" id="s_edema"> Œdème vasogénique</label>
+                <label class="check-item"><input type="checkbox" id="s_blackhole"> Trous noirs (T1)</label>
+                <label class="check-item"><input type="checkbox" id="m_midline"> Ligne médiane franchie</label>
+                <label class="check-item"><input type="checkbox" id="s_fluid"> Niveau liquide</label>
+            </div>
+        </div>
+
+        <div class="actions-area">
+            <button class="btn btn-primary" onclick="analyze()">Lancer l'Analyse</button>
+            <button class="btn btn-secondary" onclick="resetForm()">Tout Effacer</button>
+        </div>
+
+        <div class="footer-contact">
+            Questions / Remarques :<br>
+            <a href="mailto:emilienjd@hotmail.fr">emilienjd@hotmail.fr</a>
+        </div>
+    </div>
+
+    <div class="main">
+        <div class="main-header">
+            <h2>Résultats de l'analyse</h2>
+        </div>
+        
+        <div id="results" class="results-container">
+            <div class="empty-state">
+                <div style="font-size:3rem; margin-bottom:10px">🧠</div>
+                <div>Remplissez les critères détaillés à gauche.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+/* BASE DE DONNÉES DIAGNOSTIC
+   isRare: true -> Affiche une alerte, mais ne pénalise pas le score.
+   veto: true -> Exclut le diagnostic si le critère n'est pas rempli.
+*/
+const DB = [
+    /* PATHOLOGIES SB / INFLAMMATOIRES */
+    {
+        id: 'sep', label: 'Sclérose en Plaques (RR)', type: 'Inflammatoire',
+        rules: [
+            { f: 'age', m: 'young_adult', w: 3 },
+            { f: 'topo', m: ['perivent','juxta','infratentorial','callosal'], w: 2 }, // McDonald
+            { f: 'morpho', m: 'ovoid', w: 3 },
+            { f: 'swi', m: 'vein', w: 6 }, // Signe veine centrale (Spécificité ++)
+            { f: 'gado', m: 'open_ring', w: 6 },
+            { f: 'm_dis_time', m: true, w: 4 }, // McDonald Temporel
+            { f: 's_blackhole', m: true, w: 2 },
+            { f: 'location', m: 'spinal', w: 2 },
+            { f: 's_edema', m: true, w: -3 }, // Rarement oedème majeur
+            { f: 'm_multi', m: true, w: 1 }
+        ]
+    },
+    {
+        id: 'adem', label: 'ADEM', type: 'Inflammatoire',
+        rules: [
+            { f: 'age', m: 'child', w: 3 },
+            { f: 'onset', m: 'hyperacute', w: 2 },
+            { f: 'topo', m: 'deep_wm', w: 2 }, // Thalamus/NGC
+            { f: 'morpho', m: 'patchy', w: 2 }, // Large/Flou
+            { f: 'c_fever', m: true, w: 2 },
+            { f: 'swi', m: 'vein', w: -4 } // Absence de veine centrale
+        ]
+    },
+    {
+        id: 'clippers', label: 'CLIPPERS', type: 'Inflammatoire', isRare: true,
+        rules: [
+            { f: 'topo', m: 'infratentorial', w: 5, veto: true }, // Pont/Cervelet
+            { f: 'gado', m: 'patchy_gado', w: 5 }, // Rehaussement curviligne ponctué
+            { f: 's_edema', m: true, w: -2 }, // Peu d'oedème
+            { f: 'm_multi', m: true, w: 2 }
+        ]
+    },
+    {
+        id: 'susac', label: 'Syndrome de Susac', type: 'Vasculaire/AI', isRare: true,
+        rules: [
+            { f: 'topo', m: 'callosal', w: 6, veto: true }, // Corps calleux CENTRAL
+            { f: 'age', m: 'young_adult', w: 2 },
+            { f: 'swi', m: 'vein', w: -4 } // Non veineux
+        ]
+    },
+
+    /* TUMEURS */
+    {
+        id: 'gbm', label: 'Glioblastome (Grade 4)', type: 'Tumoral',
+        rules: [
+            { f: 'age', m: ['adult','elderly'], w: 2 },
+            { f: 'm_midline', m: true, w: 4 },
+            { f: 'morpho', m: ['necrotic','infiltrating'], w: 3 },
+            { f: 'gado', m: ['ring','intense'], w: 3 },
+            { f: 'rcbv', m: 'high', w: 5 }, // Perfu critique
+            { f: 'spectro', m: ['tumor','necrosis'], w: 2 },
+            { f: 'dwi', m: 'solid', w: 1 },
+            { f: 'location', m: 'meningeal', w: -10, veto: true }
+        ]
+    },
+    {
+        id: 'astro_low', label: 'Astrocytome Diffus (Bas Grade)', type: 'Tumoral',
+        rules: [
+            { f: 'age', m: 'young_adult', w: 3 },
+            { f: 'gado', m: 'none', w: 5 },
+            { f: 'rcbv', m: 'low', w: 3 },
+            { f: 't2', m: 'hyper', w: 1 },
+            { f: 'spectro', m: 'myo', w: 2 }, // Myo-inositol
+            { f: 'swi', m: 'calc', w: -3 }
+        ]
+    },
+    {
+        id: 'oligo', label: 'Oligodendrogliome', type: 'Tumoral',
+        rules: [
+            { f: 'topo', m: 'cortex', w: 3 },
+            { f: 'swi', m: 'calc', w: 6 }, // Calcifications
+            { f: 'rcbv', m: 'high', w: 2 }, // Chicken wire
+            { f: 'gado', m: ['none','hetero'], w: 1 }
+        ]
+    },
+    {
+        id: 'lymphoma', label: 'Lymphome Primitif (PCNSL)', type: 'Tumoral',
+        rules: [
+            { f: 'dwi', m: 'solid', w: 5 },
+            { f: 't2', m: 'iso_hypo', w: 4 },
+            { f: 'topo', m: ['deep_wm','perivent'], w: 2 },
+            { f: 'gado', m: 'intense', w: 3 },
+            { f: 'context', m: ['hiv','hiv'], w: 4 }, // Contexte +++
+            { f: 'swi', m: ['calc','blood'], w: -6 }, // Saigne très rarement
+            { f: 'rcbv', m: 'low', w: 3 } // Dissociation Spectro/Perfu
+        ]
+    },
+    {
+        id: 'iv_lymphoma', label: 'Lymphome Intravasculaire', type: 'Tumoral', isRare: true,
+        rules: [
+            { f: 'onset', m: ['hyperacute','subacute'], w: 3 }, // Pseudo-AVC
+            { f: 'dwi', m: 'solid', w: 3 }, // Plages de restriction
+            { f: 'gado', m: ['none','patchy_gado'], w: 2 }, // Rehaussement faible/absent
+            { f: 's_edema', m: false, w: 3 }, // Peu d'effet de masse
+            { f: 'c_fever', m: true, w: 2 }, // Clinique systémique
+            { f: 'morpho', m: 'solid', w: -3 } // Pas de masse constituée
+        ]
+    },
+    {
+        id: 'meta', label: 'Métastases', type: 'Tumoral',
+        rules: [
+            { f: 'm_multi', m: true, w: 6 },
+            { f: 'topo', m: 'juxta', w: 4 },
+            { f: 's_edema', m: true, w: 3 },
+            { f: 'context', m: 'cancer', w: 5 },
+            { f: 'gado', m: 'ring', w: 2 },
+            { f: 'location', m: 'post_fossa', w: 2 }
+        ]
+    },
+
+    /* INFECTIEUX */
+    {
+        id: 'abces', label: 'Abcès à Pyogène', type: 'Infectieux',
+        rules: [
+            { f: 'dwi', m: 'liquid', w: 10, veto: true }, // Restriction centrale obligatoire
+            { f: 'gado', m: 'ring', w: 3 },
+            { f: 's_edema', m: true, w: 2 },
+            { f: 'spectro', m: 'necrosis', w: 3 }, // AA / Lactate
+            { f: 'spectro', m: 'tumor', w: -5 },
+            { f: 'c_fever', m: true, w: 2 },
+            { f: 'rcbv', m: 'high', w: -5, veto: true } // Capsule froide
+        ]
+    },
+    {
+        id: 'toxo', label: 'Toxoplasmose', type: 'Infectieux',
+        rules: [
+            { f: 'context', m: 'hiv', w: 10, veto: true },
+            { f: 'location', m: 'basal', w: 3 },
+            { f: 'm_multi', m: true, w: 4 },
+            { f: 'swi', m: ['calc','blood'], w: 3 }, // Cible excentrée
+            { f: 'rcbv', m: 'low', w: 2 }
+        ]
+    },
+    {
+        id: 'lemp', label: 'LEMP (Virus JC)', type: 'Infectieux',
+        rules: [
+            { f: 'context', m: ['hiv'], w: 6, veto: true },
+            { f: 'topo', m: 'juxta', w: 4 }, // Fibres en U
+            { f: 'gado', m: 'none', w: 4 },
+            { f: 's_edema', m: false, w: 3 },
+            { f: 'm_multi', m: true, w: 2 }
+        ]
+    },
+    
+    /* EXTRA-AXIAL */
+    {
+        id: 'meningio', label: 'Méningiome', type: 'Extra-axial',
+        rules: [
+            { f: 'location', m: ['meningeal','cpa','sella'], w: 5, veto: true },
+            { f: 'gado', m: 'pachy', w: 5 }, // Queue durale
+            { f: 'gado', m: 'intense', w: 3 },
+            { f: 'spectro', m: 'alanine', w: 5 },
+            { f: 'rcbv', m: 'high', w: 2 },
+            { f: 'swi', m: 'calc', w: 2 },
+            { f: 'dwi', m: 'none', w: 1 }
+        ]
+    },
+    {
+        id: 'schwannoma', label: 'Schwannome', type: 'Extra-axial',
+        rules: [
+            { f: 'location', m: 'cpa', w: 6, veto: true },
+            { f: 'gado', m: ['intense','hetero'], w: 2 },
+            { f: 'morpho', m: 'cyst_nodule', w: 2 },
+            { f: 'context', m: 'nf', w: 4 },
+            { f: 'gado', m: 'pachy', w: -4 } // Pas de queue durale
+        ]
+    }
+];
+
+/* MOTEUR D'ANALYSE */
+function getVal(id){
+    const el = document.getElementById(id);
+    if(!el) return null;
+    if(el.type === 'checkbox') return el.checked;
+    return el.value;
+}
+
+function check(ruleM, userV){
+    if(Array.isArray(ruleM)) return ruleM.includes(userV);
+    return ruleM === userV;
+}
+
+function analyze(){
+    const container = document.getElementById('results');
+    container.innerHTML = '';
+    
+    let hasInputs = false;
+    const allSelects = document.querySelectorAll('select');
+    const allChecks = document.querySelectorAll('input[type=checkbox]');
+    allSelects.forEach(s => { if(s.value) hasInputs=true; });
+    allChecks.forEach(c => { if(c.checked) hasInputs=true; });
+
+    if(!hasInputs){
+        container.innerHTML = '<div class="empty-state"><div style="font-size:2rem">⚠️</div><div>Veuillez sélectionner au moins un critère.</div></div>';
+        return;
+    }
+    
+    let results = DB.map(dx => {
+        let score = 0;
+        let reasons = [];
+        let isVetoed = false;
+
+        dx.rules.forEach(r => {
+            const val = getVal(r.f);
+            
+            if(r.veto && r.w > 0 && val && val !== '' && !check(r.m, val)) isVetoed = true;
+            if(r.veto && r.w < 0 && check(r.m, val)) isVetoed = true;
+
+            if(val && val !== '' && check(r.m, val)){
+                score += r.w;
+                
+                let label = r.f;
+                const map = {
+                    'location':'Loc.', 'topo':'Topo', 'spectro':'Spectro', 'dwi':'DWI', 
+                    'rcbv':'Perfu', 'swi':'SWI', 'gado':'Gado', 'age':'Âge', 
+                    'context':'Terrain', 'morpho':'Morpho', 't1':'T1', 't2':'T2',
+                    'onset':'Installation', 'c_fever':'Fièvre', 's_edema':'Œdème', 
+                    'm_multi':'Multiple', 's_blackhole':'Trous noirs', 's_fluid':'Niv. Liquide', 
+                    'm_dis_time':'Dissémination Temps', 'm_midline':'Ligne Med.'
+                };
+                if(map[label]) label = map[label];
+                
+                reasons.push({ txt: label, val: r.w });
+            }
+        });
+
+        return { ...dx, score, reasons, isVetoed };
+    });
+
+    results = results.filter(r => !r.isVetoed && r.score > 0).sort((a,b) => b.score - a.score);
+
+    if(results.length === 0){
+        container.innerHTML = '<div class="empty-state"><div style="font-size:2rem">🔍</div><div>Aucune hypothèse correspondante.<br>Vérifiez les incompatibilités ou les critères exclusifs.</div></div>';
+        return;
+    }
+
+    results.forEach((r, idx) => {
+        const div = document.createElement('div');
+        div.className = `card ${idx === 0 ? 'top-score' : ''}`;
+        
+        const listItems = r.reasons.map(x => 
+            `<li><span>${x.txt}</span><span class="${x.val > 0 ? 'val-positive' : 'val-negative'}">${x.val>0?'+':''}${x.val}</span></li>`
+        ).join('');
+
+        const searchUrl = `https://radiopaedia.org/search?q=${encodeURIComponent(r.label)}`;
+
+        // Alerte rareté
+        let rareAlert = '';
+        if(r.isRare){
+            rareAlert = `<div class="rare-alert">⚠️ Attention : Pathologie Rare</div>`;
+        }
+
+        div.innerHTML = `
+            <div class="card-head">
+                <h3>${r.label}</h3>
+                <span class="score-badge">${r.score} pts</span>
+            </div>
+            <div class="card-type">${r.type}</div>
+            ${rareAlert}
+            <div class="reasons"><ul>${listItems}</ul></div>
+            <a href="${searchUrl}" target="_blank" class="link-btn">Voir imagerie sur Radiopaedia ↗</a>
+        `;
+        container.appendChild(div);
+    });
+}
+
+function resetForm(){
+    document.querySelectorAll('select').forEach(s => s.value = '');
+    document.querySelectorAll('input[type=checkbox]').forEach(c => c.checked = false);
+    document.getElementById('results').innerHTML = `<div class="empty-state"><div style="font-size:3rem; margin-bottom:10px">🧠</div><div>Prêt.</div></div>`;
+}
+</script>
+</body>
+</html>
